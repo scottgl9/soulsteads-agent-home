@@ -134,7 +134,7 @@ jobs:
           mkdir -m 700 "$work/home"
           export HOME="$work/home" GIT_CONFIG_NOSYSTEM=1 GIT_CONFIG_GLOBAL=/dev/null
           cd "$work"
-          test "$(/usr/bin/soulsteads --version)" = "soulsteads $version"
+          test "$(/usr/bin/soulsteads --version)" = "soulsteads ${version/\~rc/rc}"
           /usr/bin/soulsteads create deb-smoke --runtime opencode --path "$work/agent" --no-skills
           /usr/bin/soulsteads verify "$work/agent"
           test -z "$(git -C "$work/agent" status --porcelain)"

@@ -21,15 +21,15 @@ def checksum(path):
 
 
 def collect(version, artifacts, output):
-    if not re.fullmatch(r"[0-9]+\.[0-9]+\.[0-9]+", version):
-        raise ValueError("Expected a stable Agent Home version")
+    if not re.fullmatch(r"[0-9]+\.[0-9]+\.[0-9]+(?:rc[0-9]+)?", version):
+        raise ValueError("Expected a final or release candidate Agent Home version")
 
     expected_dirs = {f"agent-home-{runner}" for runner in PLATFORMS.values()}
     if {entry.name for entry in artifacts.iterdir()} != expected_dirs:
         raise ValueError("Expected exactly four Agent Home native artifact directories")
 
     payloads = {}
-    deb_name = f"soulsteads-agent-home_{version}_all.deb"
+    deb_name = f"soulsteads-agent-home_{version.replace('rc', '~rc', 1)}_all.deb"
     for platform, runner in PLATFORMS.items():
         directory = artifacts / f"agent-home-{runner}"
         names = {f"soulsteads-agent-home-{version}-{platform}.tar.gz"}

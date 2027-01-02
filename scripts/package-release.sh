@@ -10,7 +10,7 @@ out=$(cd -- "$out" && pwd -P)
 python=${PYTHON:-python3}
 export PYTHON="$python"
 version=$("$python" -c 'import tomllib; print(tomllib.load(open("pyproject.toml","rb"))["project"]["version"])')
-[[ $version =~ ^[0-9]+\.[0-9]+\.[0-9]+$ ]]
+[[ $version =~ ^[0-9]+\.[0-9]+\.[0-9]+(rc[0-9]+)?$ ]]
 case "$(uname -s):$(uname -m)" in
     Linux:x86_64) platform=linux-x86_64 ;;
     Linux:aarch64|Linux:arm64) platform=linux-aarch64 ;;
@@ -39,10 +39,11 @@ tar -czf "$archive" -C "$work" "$name"
 
 deb=
 if [[ $platform == linux-* ]]; then
+    deb_version=${version/rc/\~rc}
     deb=$(scripts/build-deb.sh --out-dir "$work/debian")
-    test "$deb" = "$work/debian/soulsteads-agent-home_${version}_all.deb"
+    test "$deb" = "$work/debian/soulsteads-agent-home_${deb_version}_all.deb"
     test "$(dpkg-deb -f "$deb" Architecture)" = all
-    test "$(dpkg-deb -f "$deb" Version)" = "$version"
+    test "$(dpkg-deb -f "$deb" Version)" = "$deb_version"
     dpkg-deb -x "$deb" "$work/extracted-deb"
     cmp NOTICE "$work/extracted-deb/usr/share/doc/soulsteads-agent-home/NOTICE"
     dpkg-deb --ctrl-tarfile "$deb" | tar -tf - > "$work/deb-control"

@@ -1,3 +1,3 @@
 """Portable, locally versioned agent homes."""
 
-__version__ = "0.4.2"
+__version__ = "0.5.0rc1"

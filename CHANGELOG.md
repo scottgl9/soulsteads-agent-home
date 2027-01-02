@@ -1,5 +1,11 @@
 # Changelog
 
+## 0.5.0-pre
+
+Improve native settings and runtime switching. Exercise upgrades of verified Agent Home environments and include project adapters in native Podman builds.
+
+The Python distribution uses `0.5.0rc1` for the `v0.5.0-pre` tag.
+
 ## 0.4.2
 
 Changes since [v0.4.1](https://github.com/soulsteads/soulsteads-agent-home/releases/tag/v0.4.1), the preceding prerelease.

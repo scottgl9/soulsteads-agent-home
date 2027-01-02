@@ -50,6 +50,12 @@ class ReleaseManifestTests(unittest.TestCase):
             timeout=10,
         )
 
+    def test_rc_archive_names_and_debian_order(self):
+        for item in self.inputs.glob("*/*"):
+            item.rename(item.with_name(item.name.replace("0.4.0", "0.5.0~rc1" if item.suffix == ".deb" else "0.5.0rc1")))
+        subprocess.run([sys.executable, "-IB", COLLECTOR, "0.5.0rc1", self.inputs, self.output], check=True)
+        self.assertTrue((self.output / "soulsteads-agent-home_0.5.0~rc1_all.deb").is_file())
+
     def test_bash_quickstart_uses_verified_dynamic_manifest(self):
         installer = COLLECTOR.parent.parent / "install.sh"
         if not installer.is_file():
